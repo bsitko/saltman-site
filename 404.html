@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Saltman</title>
+<script>
+  // Old addresses from the WordPress site and the order system's own pages
+  // go to the order system; anything else goes to the home page.
+  (function () {
+    var ORDER = "https://order.saltmandelivery.com";
+    var path = location.pathname;
+    var keep = ["/order", "/texts", "/sms-terms", "/i/", "/p/", "/admin", "/driver", "/signin", "/wp-content/", "/media/"];
+    var app = keep.some(function (p) {
+      return path === p.replace(/\/$/, "") || path.indexOf(p.slice(-1) === "/" ? p : p + "/") === 0;
+    });
+    location.replace(app ? ORDER + path + location.search + location.hash : ORDER + "/");
+  })();
+</script>
+</head>
+<body>
+<p><a href="https://order.saltmandelivery.com/">Continue to The Saltman</a></p>
+</body>
+</html>

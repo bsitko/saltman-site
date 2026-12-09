@@ -1,0 +1,52 @@
+# The Saltman website (saltmandelivery.com)
+
+This repository is the public website only: one page, `index.html`, plus its
+pictures and styles. Every change merged into `main` goes live on
+saltmandelivery.com within a couple of minutes.
+
+Ordering, payments, customers, texts and the admin are a separate system at
+**order.saltmandelivery.com**. Nothing in this repository can change it.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The home page: all the words and layout |
+| `assets/css/site.css` | Colors, fonts, spacing |
+| `assets/img/` | Pictures (logo, Chad, the cartoon, sticker, products) |
+| `assets/js/prices.js` | Fills in live prices from the order system. Leave it alone |
+| `404.html` | Sends old WordPress addresses and order pages to the order system |
+
+## Rules (for people and for AI tools like Grok)
+
+1. **Never type prices, delivery fees or the bag minimum into the page by hand.**
+   They come from the order system so they always match checkout. Put them in
+   these markers and `prices.js` fills them in:
+   - Delivery fee range: `<span data-saltman="fee-range">$10–$30</span>`
+   - Minimum bags: `<span data-saltman="min-bags">10</span>`
+   - A product card: `<article class="prod" data-product="The Saltman Solar Salt">`
+     with `<span class="price" data-saltman="price">…</span>` and
+     `<span class="tier" data-saltman="volume-price">…</span>` inside it.
+     The name must match the product name in the order system's
+     Admin > Products exactly.
+   The numbers written inside the markers are just a fallback.
+2. **Keep the Terms & Conditions and Privacy Policy links in the footer.**
+   The phone carriers check for them because we send texts.
+3. **Order buttons go to `https://order.saltmandelivery.com/`.** The zip code
+   box sends to `https://order.saltmandelivery.com/order?zip=12345`.
+4. **Keep `assets/js/prices.js` and `404.html` as they are.**
+5. Add new pictures to `assets/img/`, under about 300 KB each (resize big
+   photos first).
+6. It's plain HTML and CSS. No build step, frameworks or plugins.
+
+## Price list
+
+`https://order.saltmandelivery.com/api/public/prices` returns the live list as
+JSON: `minBags`, `deliveryFeeCents` (`low`, `high`), `deliveryFeeTiers`, and
+`products` (`name`, `description`, `imageUrl`, `priceCents`, `volumePrices`,
+`softenerSalt`).
+
+## Undoing a change
+
+On GitHub, open the commit that broke things and click **Revert**, or ask for
+help. The previous version goes back up in a couple of minutes.

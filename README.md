@@ -1,7 +1,7 @@
 # The Saltman website (saltmandelivery.com)
 
-This repository is the public website only: one page, `index.html`, plus its
-pictures and styles. Every change merged into `main` goes live on
+This repository is the public website only: a few plain HTML pages plus their
+pictures, fonts and styles. Every change merged into `main` goes live on
 saltmandelivery.com within a couple of minutes.
 
 Ordering, payments, customers, texts and the admin are a separate system at
@@ -11,9 +11,11 @@ Ordering, payments, customers, texts and the admin are a separate system at
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The home page: all the words and layout |
+| `index.html` | The home page |
+| `products.html`, `service-area.html`, `about.html`, `faq.html`, `contact.html` | The other pages (open as /products, /faq and so on) |
 | `assets/css/site.css` | Colors, fonts, spacing |
-| `assets/img/` | Pictures (logo, Chad, the cartoon, sticker, products) |
+| `assets/img/` | Pictures (logo, Chad, the cartoon, sticker, truck); product photos in `assets/img/products/` |
+| `assets/fonts/` | The fonts, kept here so the site doesn't load them from Google |
 | `assets/js/prices.js` | Fills in live prices from the order system. Leave it alone |
 | `404.html` | Sends old WordPress addresses and order pages to the order system |
 
@@ -35,9 +37,11 @@ Ordering, payments, customers, texts and the admin are a separate system at
 3. **Order buttons go to `https://order.saltmandelivery.com/`.** The zip code
    box sends to `https://order.saltmandelivery.com/order?zip=12345`.
 4. **Keep `assets/js/prices.js` and `404.html` as they are.**
-5. Add new pictures to `assets/img/`, under about 300 KB each (resize big
+5. Links between pages are written without a leading slash (`href='faq'`,
+   `href='./'` for home) so they work on the GitHub preview address too.
+6. Add new pictures to `assets/img/`, under about 300 KB each (resize big
    photos first).
-6. It's plain HTML and CSS. No build step, frameworks or plugins.
+7. It's plain HTML and CSS. No build step, frameworks or plugins.
 
 ## Price list
 

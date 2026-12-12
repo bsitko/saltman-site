@@ -1,6 +1,6 @@
 /* The SaltMan concept v2: no JS, one self-hosted display font, mobile-first */
-
-
+@font-face{font-family:"Inter Hero";src:url("../fonts/inter-800.woff") format("woff");font-display:swap;font-weight:800}
+@font-face{font-family:"Alfa Slab One";src:url("../fonts/alfa-slab-one.woff") format("woff");font-display:swap;font-weight:400}
 :root{--navy:#0B2A66;--navy2:#143A86;--gold:#F9BE0A;--gold2:#E0A908;--sky:#2F86DB;--ice:#E8F3FC;--ivory:#F4F7FB;--ink:#0B2A66;--mute:#44557A;--line:#D4DEEE;--white:#fff;--r:14px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -280,7 +280,7 @@ footer.site .footer-logo img{width:100%;height:auto}
 button.btn,button{font-family:inherit}
 
 /* ---- round 6: Chad on the left, text on the right ---- */
-.hero2 h1{font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.12;font-size:clamp(1.9rem,6.4vw,2.9rem);margin-bottom:.5em}
+.hero2 h1{font-family:"Inter Hero",Inter,"Segoe UI",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.12;font-size:clamp(1.9rem,6.4vw,2.9rem);margin-bottom:.5em}
 .hero2 .checks{margin:0 0 14px;gap:9px}
 .hero2 .checks li{font-size:1.1rem}
 .hero-facts{display:flex;flex-direction:column;gap:2px;font-size:1.2rem;color:var(--gold);margin:6px 0 18px}
@@ -366,7 +366,7 @@ table.bt .ico{fill:var(--gold);vertical-align:-2px;margin-right:4px}
 }
 
 /* ---- round 10: fun "Your Back Will Thank You" ---- */
-
+@font-face{font-family:"Luckiest Guy";src:url("../fonts/luckiest-guy.woff") format("woff");font-display:swap;font-weight:400}
 .backthank.fun{position:relative;max-width:1120px;margin:30px auto 0;background:linear-gradient(180deg,#E3F2FD 0%,#EDF7FE 60%,#FFF8E1 100%);border:3px solid var(--navy);border-radius:34px;padding:30px 30px 28px;box-shadow:0 10px 0 rgba(11,42,102,.12)}
 .fun-grid{display:grid;gap:18px;align-items:center}
 @media(min-width:900px){.fun-grid{grid-template-columns:360px minmax(0,1fr);gap:26px}}
@@ -487,6 +487,62 @@ h2::after{content:"";display:block;width:72px;height:6px;border-radius:99px;back
 @media(min-width:760px){.duo .wwd{justify-content:space-between}.duo .wwd-cta{margin-top:18px}}
 .fun-badge>span{display:inline-block}
 
-/* Phone fix: let list rows shrink so the phone-number row never widens the page. */
-.wwd-list li{min-width:0}
-.wwd-list li>span{min-width:0;flex:1}
+/* ---- round 14: hero merge, full-width Your Back, uniform chart type ---- */
+/* hero: red heading on navy (bright red, >=4.5:1 on the navy), merged list, card under the order button */
+.hero2 h1{margin-bottom:.35em}
+.hero2 h2.hero-expect{color:#FF5F66;font-size:clamp(1.45rem,4.6vw,2rem);margin:0 0 .55em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.hero2 h2.hero-expect::after{width:64px;height:5px;margin:.28em 0 0}
+.hero2 .checks{margin:0 0 12px;gap:7px}
+.hero2 .checks li{font-size:1.05rem;line-height:1.35}
+.hero2 .checks li a{color:var(--white);white-space:nowrap}
+.hero-facts{margin:4px 0 16px;font-size:1.1rem}
+.hero-facts strong{display:block;line-height:1.4}
+.hero2-copy .hero2-revwrap{position:static;display:flex;justify-content:center;margin:16px 0 0;width:100%}
+.hero2-copy .hero2-revwrap .love-btn{width:auto}
+.love-l3{font-size:1.3rem;font-weight:700;margin-top:8px}
+@media(min-width:760px){.hero2{min-height:640px}}
+@media(max-width:759px){
+ .hero2-copy .hero2-revwrap{margin:14px 0 0}
+ .hero2-copy .hero2-revwrap .love-btn{width:100%;justify-content:center}
+ .love-l3{font-size:1.18rem}
+}
+
+/* Your Back Will Thank You: as wide as the content width allows */
+.funsec .backthank.fun{max-width:none;margin:0;width:100%}
+@media(min-width:900px){.funsec .fun-grid{grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:34px}}
+.funsec .backthank.fun .fun-fig{max-width:380px}
+.funsec .backthank.fun .bt-close .btn-row{flex-wrap:wrap}
+
+/* chart: one font family, size and weight everywhere; no pills, no row tints */
+table.wt.fun-t,table.wt.fun-t caption,table.wt.fun-t th,table.wt.fun-t td{font-family:inherit;font-size:1.05rem;font-weight:700;letter-spacing:0;text-transform:none;line-height:1.35}
+table.wt.fun-t td.lift{font-size:1.05rem;font-weight:700}
+table.wt.fun-t thead th{font-size:1.05rem;font-weight:700}
+table.wt.fun-t tbody td::before,table.wt.fun-t tbody th::before{font-size:1.05rem!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important}
+table.wt.fun-t tbody tr th,table.wt.fun-t tbody tr td:not(.lift){background:var(--white)}
+@media(max-width:640px){table.wt.fun-t,table.wt.fun-t th,table.wt.fun-t td{font-size:1.05rem}}
+
+.serve-line{font-size:1.3rem;font-weight:700;color:var(--navy);line-height:1.4}
+.fun-badge>span{display:inline;white-space:nowrap}
+.fun-badge>span{display:inline-block;white-space:normal}.fun-badge>span+span{margin-left:.3em}
+table.wt.fun-t caption{line-height:1.5;padding:14px 10px 6px}
+.backthank.fun .tblwrap{padding-bottom:4px}
+@media(min-width:760px){.hero2::after{background:linear-gradient(270deg,rgba(11,42,102,.97) 0%,rgba(11,42,102,.96) 40%,rgba(11,42,102,.72) 54%,rgba(11,42,102,0) 70%)}}
+/* tablet / small laptop: photo on top, copy below so Chad's face is never under the text */
+@media(min-width:760px) and (max-width:1179px){
+ .hero2,section.hero2{display:block;min-height:0}
+ .hero2-img{position:static;inset:auto}
+ .hero2-img img{position:static;height:auto;aspect-ratio:16/9;object-position:0% 30%}
+ .hero2::after{display:none}
+ .hero2-in{display:block;padding-top:26px;padding-bottom:34px}
+ .hero2-copy{max-width:680px;margin:0 auto}
+ .hero2-copy .hero2-revwrap .love-btn{width:100%;justify-content:center}
+ .hero2 h2.hero-expect{color:#FF6068}
+}
+
+/* ---- round 15: Chad story moved under Your Back Will Thank You ---- */
+.story15{margin-top:34px;background:var(--white);border:2px solid var(--line);border-radius:26px;padding:30px 34px;display:grid;gap:28px;align-items:center}
+.story15 p{margin:0 0 12px}
+.story15-quote{font-weight:800;color:var(--navy);font-size:1.1rem}
+.story15 .checks{margin:6px 0 0}
+@media(min-width:760px){.story15{grid-template-columns:1.1fr .9fr}}
+@media(max-width:759px){.story15{padding:22px 18px;border-radius:22px}}

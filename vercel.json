@@ -1,0 +1,98 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/order",
+      "destination": "https://order.saltmandelivery.com/order",
+      "statusCode": 301
+    },
+    {
+      "source": "/order/:path*",
+      "destination": "https://order.saltmandelivery.com/order/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/texts",
+      "destination": "https://order.saltmandelivery.com/texts",
+      "statusCode": 301
+    },
+    {
+      "source": "/texts/:path*",
+      "destination": "https://order.saltmandelivery.com/texts/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/sms-terms",
+      "destination": "https://order.saltmandelivery.com/sms-terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/sms-terms/:path*",
+      "destination": "https://order.saltmandelivery.com/sms-terms/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/admin",
+      "destination": "https://order.saltmandelivery.com/admin",
+      "statusCode": 301
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://order.saltmandelivery.com/admin/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/driver",
+      "destination": "https://order.saltmandelivery.com/driver",
+      "statusCode": 301
+    },
+    {
+      "source": "/driver/:path*",
+      "destination": "https://order.saltmandelivery.com/driver/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/signin",
+      "destination": "https://order.saltmandelivery.com/signin",
+      "statusCode": 301
+    },
+    {
+      "source": "/signin/:path*",
+      "destination": "https://order.saltmandelivery.com/signin/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/i/:path*",
+      "destination": "https://order.saltmandelivery.com/i/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/p/:path*",
+      "destination": "https://order.saltmandelivery.com/p/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "https://order.saltmandelivery.com/media/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/:path*",
+      "destination": "https://order.saltmandelivery.com/wp-content/:path*",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

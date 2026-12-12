@@ -8,7 +8,7 @@
  *   <span data-saltman="fee-range">$10–$30</span>    delivery fee range
  *   <span data-saltman="min-bags">10</span>          minimum bags per order
  *   <article data-product="Exact Product Name">     a product card; inside it:
- *     <span data-saltman="price">…</span>           "$10.78 per bag"
+ *     <span data-saltman="price">… <small>per bag</small></span>  "$10.78 per bag" (keeps the unit)
  *     <span data-saltman="volume-price">…</span>    "$9.95 at 20+ bags" (hidden if none)
  *
  * Product names must match the order system exactly (Admin > Products).
@@ -46,7 +46,12 @@
         var p = byName[card.getAttribute("data-product").trim().toLowerCase()];
         if (!p) return;
         each(card, '[data-saltman="price"]', function (el) {
-          el.innerHTML = dollars(p.priceCents) + " <small>per bag</small>";
+          // Keep the unit written in the page ("per bag", "each").
+          var unit = el.querySelector("small");
+          el.textContent = dollars(p.priceCents) + " ";
+          var small = document.createElement("small");
+          small.textContent = unit ? unit.textContent : "per bag";
+          el.appendChild(small);
         });
         var best = p.volumePrices[p.volumePrices.length - 1];
         each(card, '[data-saltman="volume-price"]', function (el) {

@@ -18,6 +18,7 @@ Ordering, payments, customers, texts and the admin are a separate system at
 | `assets/fonts/` | The fonts, kept here so the site doesn't load them from Google |
 | `assets/js/prices.js` | Fills in live prices from the order system. Leave it alone |
 | `404.html` | Sends old WordPress addresses and order pages to the order system |
+| `vercel.json` | Settings for hosting on Vercel: clean addresses (/faq) and redirects of order-system paths. Leave it alone |
 
 ## Rules (for people and for AI tools like Grok)
 

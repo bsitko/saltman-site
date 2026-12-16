@@ -294,7 +294,7 @@ button.btn,button{font-family:inherit}
 .whatwedo .card::before{content:"";position:absolute;left:18px;top:24px;width:26px;height:26px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23F9BE0A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}
 .about-line{margin-top:20px;font-size:1.05rem;max-width:50em}
 @media(max-width:759px){
- .hero2-img img{object-position:6% 30%}
+ .hero2-img img{object-position:16% 30%}
  .hero2-rev{display:flex;margin:14px 16px 0;width:calc(100% - 32px)}
  .hero2-in{padding-top:18px}
 }

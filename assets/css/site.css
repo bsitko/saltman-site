@@ -546,3 +546,5 @@ table.wt.fun-t caption{line-height:1.5;padding:14px 10px 6px}
 .story15 .checks{margin:6px 0 0}
 @media(min-width:760px){.story15{grid-template-columns:1.1fr .9fr}}
 @media(max-width:759px){.story15{padding:22px 18px;border-radius:22px}}
+/* phone: a little white space between the home photo and the navy text under it */
+@media(max-width:759px){.hero2-img{border-bottom:14px solid var(--white)}}

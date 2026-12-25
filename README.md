@@ -35,6 +35,8 @@ Ordering, payments, customers, texts and the admin are a separate system at
      The name must match the product name in the order system's
      Admin > Products exactly.
    The numbers written inside the markers are just a fallback.
+   On the Products page (`<main data-saltman-schema="products">`), `prices.js` also
+   adds the product and price details Google reads, from the same live list.
 2. **Keep the Terms & Conditions and Privacy Policy links in the footer.**
    The phone carriers check for them because we send texts.
 3. **Order buttons go to `https://order.saltmandelivery.com/`.** The zip code

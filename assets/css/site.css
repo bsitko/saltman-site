@@ -573,5 +573,10 @@ table.wt.fun-t caption{line-height:1.5;padding:14px 10px 6px}
 .cta-band p a{color:var(--white)}
 .links404{columns:2;margin-top:24px;font-size:1.1rem;font-weight:700}
 .links404 li{margin-bottom:10px}
-/* The desktop header has no room for a 7th link; Salt Tips is in the phone menu, footer and page links */
-nav.main li.nav-tips{display:none}
+/* Desktop menu: FAQ opens a small list with FAQ and Salt Tips (no room for a 7th link) */
+nav.main li.nav-dd{position:relative}
+nav.main li.nav-dd>a::after{content:"";display:inline-block;margin-left:6px;border:5px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle}
+nav.main a.on{background:var(--ice)}
+nav.main ul.dd{display:none;position:absolute;top:100%;left:0;min-width:170px;padding:6px;margin:0;list-style:none;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(11,42,102,.15);z-index:40}
+nav.main li.nav-dd:hover ul.dd,nav.main li.nav-dd:focus-within ul.dd{display:block}
+nav.main ul.dd li:first-child{display:block}

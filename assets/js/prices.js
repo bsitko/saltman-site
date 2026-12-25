@@ -27,6 +27,42 @@
     Array.prototype.forEach.call(root.querySelectorAll(sel), fn);
   }
 
+  // Product and price details for Google (schema.org), built from the same
+  // live price list so they never go out of date. Only on pages whose <main>
+  // has data-saltman-schema="products" (the Products page).
+  function addProductSchema(data) {
+    var canon = document.querySelector("link[rel=canonical]");
+    var page = canon ? canon.href : location.origin + location.pathname;
+    var items = data.products.map(function (p, i) {
+      var card = document.querySelector('[data-product="' + p.name.replace(/"/g, '\\"') + '"]');
+      var desc = card && card.querySelector(".desc");
+      var product = {
+        "@type": "Product",
+        name: p.name,
+        image: p.imageUrl || undefined,
+        description: (desc && desc.textContent.trim()) || p.description || undefined,
+        offers: {
+          "@type": "Offer",
+          price: (p.priceCents / 100).toFixed(2),
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: page,
+          seller: { "@id": "https://saltmandelivery.com/#business" }
+        }
+      };
+      return { "@type": "ListItem", position: i + 1, item: product };
+    });
+    var script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Salt and supplies delivered by The Saltman",
+      itemListElement: items
+    });
+    document.head.appendChild(script);
+  }
+
   fetch(FEED)
     .then(function (r) {
       if (!r.ok) throw new Error("price list " + r.status);
@@ -63,6 +99,8 @@
           }
         });
       });
+
+      if (document.querySelector("[data-saltman-schema=products]")) addProductSchema(data);
     })
     .catch(function (err) {
       if (window.console) console.warn("Saltman prices not updated:", err);

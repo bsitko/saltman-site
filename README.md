@@ -17,7 +17,9 @@ Ordering, payments, customers, texts and the admin are a separate system at
 | `assets/img/` | Pictures (logo, Chad, the cartoon, sticker, truck); product photos in `assets/img/products/` |
 | `assets/fonts/` | The fonts, kept here so the site doesn't load them from Google |
 | `assets/js/prices.js` | Fills in live prices from the order system. Leave it alone |
-| `404.html` | Sends old WordPress addresses and order pages to the order system |
+| `404.html` | The "page not found" page, with links to the main pages. Order-system addresses are sent on by `vercel.json` |
+| `salt-tips.html` and the four article pages (`what-salt-for-water-softener.html` and so on) | The Salt Tips articles |
+| `sitemap.xml`, `robots.txt` | Tell Google which pages exist. Add every new page to `sitemap.xml` |
 | `vercel.json` | Settings for hosting on Vercel: clean addresses (/faq) and redirects of order-system paths. Leave it alone |
 
 ## Rules (for people and for AI tools like Grok)
@@ -37,7 +39,10 @@ Ordering, payments, customers, texts and the admin are a separate system at
    The phone carriers check for them because we send texts.
 3. **Order buttons go to `https://order.saltmandelivery.com/`.** The zip code
    box sends to `https://order.saltmandelivery.com/order?zip=12345`.
-4. **Keep `assets/js/prices.js` and `404.html` as they are.**
+4. **Keep `assets/js/prices.js` as it is.**
+8. **Every page keeps its `<link rel="canonical">` and `og:` tags in the head.**
+   A new page gets its own (copy them from an article page and change the address,
+   title and description) and a line in `sitemap.xml`.
 5. Links between pages are written without a leading slash (`href='faq'`,
    `href='./'` for home) so they work on the GitHub preview address too.
 6. Add new pictures to `assets/img/`, under about 300 KB each (resize big

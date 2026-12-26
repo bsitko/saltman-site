@@ -58,33 +58,7 @@ JSON: `minBags`, `deliveryFeeCents` (`low`, `high`), `deliveryFeeTiers`, and
 `products` (`name`, `description`, `imageUrl`, `priceCents`, `volumePrices`,
 `softenerSalt`).
 
-## How to change the website (no programmer needed)
-
-Everything here is done on github.com in a web browser. Nothing in this
-repository can touch ordering, payments, texts or the admin.
-
-1. Sign in to GitHub and open **https://github.com/bsitko/saltman-site**.
-2. **To change a page:** click the file (for example `service-area.html`), then
-   the pencil icon (Edit). Change the text, or select all and paste the new
-   version from Grok.
-   **To add a page or pictures:** click **Add file** > **Create new file**
-   (or **Upload files** for pictures).
-3. Click **Commit changes...**. Pick **Create a new branch for this commit and
-   start a pull request**, then **Propose changes**, then **Create pull request**.
-4. Wait a minute or two. A comment from **vercel** appears on the pull request
-   with a **Preview** link. That is the whole site with your change, on a private
-   address. Check it on a phone and a computer. The live site has not changed.
-5. More changes? On the pull request, click **Files changed**, then the three dots
-   on a file > **Edit file**, and commit to the same branch. The Preview updates.
-6. Happy with it? Click **Merge pull request** > **Confirm merge**. It is live on
-   saltmandelivery.com in about two minutes.
-7. Something wrong after merging? Open the merged pull request and click
-   **Revert**, then merge that. The old version goes back up.
-
-Small fixes (a typo) can be committed straight to `main` in step 3. That skips
-the preview and goes live right away.
-
-## Instructions to paste into Grok (or any AI) before asking for changes
+## Instructions to paste into Grok (or any AI) before it writes pages for this site
 
 > You are editing the website for The Saltman in the GitHub repository
 > bsitko/saltman-site. It is plain HTML and CSS with no build step. Keep the

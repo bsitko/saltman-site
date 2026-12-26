@@ -30,7 +30,29 @@
   // Product and price details for Google (schema.org), built from the same
   // live price list so they never go out of date. Only on pages whose <main>
   // has data-saltman-schema="products" (the Products page).
+  // Brands we can read off the product names; others are left out.
+  var BRANDS = [
+    ["diamond crystal", "Diamond Crystal"],
+    ["pro products", "Pro Products"],
+    ["the saltman", "The Saltman"]
+  ];
+  function brandOf(name) {
+    var n = name.toLowerCase();
+    for (var i = 0; i < BRANDS.length; i++) {
+      if (n.indexOf(BRANDS[i][0]) === 0) return { "@type": "Brand", name: BRANDS[i][1] };
+    }
+    return undefined;
+  }
+
   function addProductSchema(data) {
+    // Delivery is charged once per order (by bag count plus the zip code's
+    // fee), so the most honest per-product figure is "up to" the highest fee.
+    var fee = data.deliveryFeeCents;
+    var shipping = {
+      "@type": "OfferShippingDetails",
+      shippingRate: { "@type": "MonetaryAmount", maxValue: fee ? (fee.high / 100).toFixed(2) : "0.00", currency: "USD" },
+      shippingDestination: { "@type": "DefinedRegion", addressCountry: "US", addressRegion: "MD" }
+    };
     var canon = document.querySelector("link[rel=canonical]");
     var page = canon ? canon.href : location.origin + location.pathname;
     var items = data.products.map(function (p, i) {
@@ -39,6 +61,7 @@
       var product = {
         "@type": "Product",
         name: p.name,
+        brand: brandOf(p.name),
         image: p.imageUrl || undefined,
         description: (desc && desc.textContent.trim()) || p.description || undefined,
         offers: {
@@ -47,6 +70,7 @@
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
           url: page,
+          shippingDetails: shipping,
           seller: { "@id": "https://saltmandelivery.com/#business" }
         }
       };

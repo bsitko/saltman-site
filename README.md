@@ -58,6 +58,54 @@ JSON: `minBags`, `deliveryFeeCents` (`low`, `high`), `deliveryFeeTiers`, and
 `products` (`name`, `description`, `imageUrl`, `priceCents`, `volumePrices`,
 `softenerSalt`).
 
+## How to change the website (no programmer needed)
+
+Everything here is done on github.com in a web browser. Nothing in this
+repository can touch ordering, payments, texts or the admin.
+
+1. Sign in to GitHub and open **https://github.com/bsitko/saltman-site**.
+2. **To change a page:** click the file (for example `service-area.html`), then
+   the pencil icon (Edit). Change the text, or select all and paste the new
+   version from Grok.
+   **To add a page or pictures:** click **Add file** > **Create new file**
+   (or **Upload files** for pictures).
+3. Click **Commit changes...**. Pick **Create a new branch for this commit and
+   start a pull request**, then **Propose changes**, then **Create pull request**.
+4. Wait a minute or two. A comment from **vercel** appears on the pull request
+   with a **Preview** link. That is the whole site with your change, on a private
+   address. Check it on a phone and a computer. The live site has not changed.
+5. More changes? On the pull request, click **Files changed**, then the three dots
+   on a file > **Edit file**, and commit to the same branch. The Preview updates.
+6. Happy with it? Click **Merge pull request** > **Confirm merge**. It is live on
+   saltmandelivery.com in about two minutes.
+7. Something wrong after merging? Open the merged pull request and click
+   **Revert**, then merge that. The old version goes back up.
+
+Small fixes (a typo) can be committed straight to `main` in step 3. That skips
+the preview and goes live right away.
+
+## Instructions to paste into Grok (or any AI) before asking for changes
+
+> You are editing the website for The Saltman in the GitHub repository
+> bsitko/saltman-site. It is plain HTML and CSS with no build step. Keep the
+> existing look, header, footer and `assets/css/site.css` classes. Return the
+> complete file, not a fragment. Never type prices, delivery fees or the bag
+> minimum by hand: keep the `data-saltman` markers. Keep `assets/js/prices.js`,
+> `vercel.json`, the Terms & Conditions and Privacy Policy footer links, and the
+> `<link rel="canonical">` and `og:` tags. Order buttons go to
+> https://order.saltmandelivery.com/ . Links between pages have no leading slash
+> (`href='faq'`). A new page needs its own canonical and og: tags, a line in
+> `sitemap.xml`, and the same header and footer as the other pages. Pictures go in
+> `assets/img/` and should be under 300 KB. If you change `assets/css/site.css`,
+> change the `?v=` number after `site.css` on every page to today's date.
+
+## ZIP codes and towns
+
+The service area page lists the ZIP codes the order system accepts (Settings >
+Zip codes in the order system). When Chad adds or removes a ZIP code
+there, update the list on `service-area.html` to match. Use the town name the
+Post Office uses for that ZIP.
+
 ## Undoing a change
 
 On GitHub, open the commit that broke things and click **Revert**, or ask for

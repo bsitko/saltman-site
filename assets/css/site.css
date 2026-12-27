@@ -161,6 +161,9 @@ footer.site .cols{display:grid;gap:22px}
 .towns{columns:2 160px;padding:0;margin:0;list-style:none}
 .towns li{break-inside:avoid;padding:6px 0;font-weight:700;color:var(--navy)}
 .towns li::before{content:"\25CF";color:var(--gold);margin-right:8px}
+.towns.zips{columns:1}
+.towns.zips li{padding:4px 0}
+.towns .zip{font-weight:400;color:var(--mute);white-space:nowrap}
 table.fees{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden}
 table.fees th,table.fees td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.fees th{background:var(--ice);color:var(--navy)}

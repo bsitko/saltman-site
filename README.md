@@ -58,6 +58,28 @@ JSON: `minBags`, `deliveryFeeCents` (`low`, `high`), `deliveryFeeTiers`, and
 `products` (`name`, `description`, `imageUrl`, `priceCents`, `volumePrices`,
 `softenerSalt`).
 
+## Instructions to paste into Grok (or any AI) before it writes pages for this site
+
+> You are editing the website for The Saltman in the GitHub repository
+> bsitko/saltman-site. It is plain HTML and CSS with no build step. Keep the
+> existing look, header, footer and `assets/css/site.css` classes. Return the
+> complete file, not a fragment. Never type prices, delivery fees or the bag
+> minimum by hand: keep the `data-saltman` markers. Keep `assets/js/prices.js`,
+> `vercel.json`, the Terms & Conditions and Privacy Policy footer links, and the
+> `<link rel="canonical">` and `og:` tags. Order buttons go to
+> https://order.saltmandelivery.com/ . Links between pages have no leading slash
+> (`href='faq'`). A new page needs its own canonical and og: tags, a line in
+> `sitemap.xml`, and the same header and footer as the other pages. Pictures go in
+> `assets/img/` and should be under 300 KB. If you change `assets/css/site.css`,
+> change the `?v=` number after `site.css` on every page to today's date.
+
+## ZIP codes and towns
+
+The service area page lists the ZIP codes the order system accepts (Settings >
+Zip codes in the order system). When Chad adds or removes a ZIP code
+there, update the list on `service-area.html` to match. Use the town name the
+Post Office uses for that ZIP.
+
 ## Undoing a change
 
 On GitHub, open the commit that broke things and click **Revert**, or ask for

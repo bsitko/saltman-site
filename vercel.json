@@ -4,6 +4,66 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/shop",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/:path*",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/:path*",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/cart",
+      "destination": "https://order.saltmandelivery.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cart/:path*",
+      "destination": "https://order.saltmandelivery.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout",
+      "destination": "https://order.saltmandelivery.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/:path*",
+      "destination": "https://order.saltmandelivery.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-account",
+      "destination": "https://order.saltmandelivery.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-account/:path*",
+      "destination": "https://order.saltmandelivery.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
       "source": "/order",
       "destination": "https://order.saltmandelivery.com/order",
       "statusCode": 301

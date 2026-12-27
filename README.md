@@ -18,6 +18,7 @@ Ordering, payments, customers, texts and the admin are a separate system at
 | `assets/fonts/` | The fonts, kept here so the site doesn't load them from Google |
 | `assets/js/prices.js` | Fills in live prices from the order system. Leave it alone |
 | `404.html` | The "page not found" page, with links to the main pages. Order-system addresses are sent on by `vercel.json` |
+| `products/` (for example `products/pool-salt.html`) | One page per product, opened as /products/pool-salt. Each has its photo, description, live price and Order button. Links on these pages start with `/` because they sit one folder down. A new product needs a page here, a link from its card on `products.html`, and a line in `sitemap.xml` |
 | `salt-tips.html` and the four article pages (`what-salt-for-water-softener.html` and so on) | The Salt Tips articles |
 | `sitemap.xml`, `robots.txt` | Tell Google which pages exist. Add every new page to `sitemap.xml` |
 | `vercel.json` | Settings for hosting on Vercel: clean addresses (/faq) and redirects of order-system paths. Leave it alone |
@@ -37,6 +38,8 @@ Ordering, payments, customers, texts and the admin are a separate system at
    The numbers written inside the markers are just a fallback.
    On the Products page (`<main data-saltman-schema="products">`), `prices.js` also
    adds the product and price details Google reads, from the same live list.
+   Product pages use `<main data-saltman-schema="product">` and a
+   `<table data-saltman="tiers">` for the price at each bag count.
 2. **Keep the Terms & Conditions and Privacy Policy links in the footer.**
    The phone carriers check for them because we send texts.
 3. **Order buttons go to `https://order.saltmandelivery.com/`.** The zip code

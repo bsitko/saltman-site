@@ -4,6 +4,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/articles",
+      "destination": "/salt-tips",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/:path*",
+      "destination": "/salt-tips",
+      "statusCode": 301
+    },
+    {
       "source": "/shop",
       "destination": "/products",
       "statusCode": 301

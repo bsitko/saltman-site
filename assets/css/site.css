@@ -655,24 +655,6 @@ footer.site a.footer-reviews:focus-visible{outline:4px solid var(--white);outlin
 /* WB-46: keep desktop header inside the viewport at 1240px and wider (was 4px over at 1280) */
 @media(min-width:1240px){header.site .wrap{gap:10px}}
 
-/* WB-46 2026 pricing & calculator links (shown through Dec 31, 2026 by assets/js/promo.js) */
+/* Elements marked hidden stay hidden even when a class sets display */
 [hidden]{display:none!important}
-.promo-announce{background:var(--gold);color:var(--navy);border-bottom:2px solid var(--gold2)}
-.promo-announce a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;min-height:40px;padding:7px 14px;color:var(--navy);font-weight:800;font-size:.98rem;line-height:1.3;text-align:center;text-decoration:none}
-.promo-announce a:hover .pa-cta,.promo-announce a:focus-visible .pa-cta{text-decoration:underline}
-.promo-announce .pa-cta{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.promo-announce a:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
-@media(max-width:520px){.promo-announce a{font-size:.92rem;padding:7px 10px}.promo-announce .pa-sep{display:none}.promo-announce .pa-main{display:contents}.promo-announce .pa-a{flex-basis:100%}.promo-announce .pa-dash{display:none}.promo-announce .pa-b,.promo-announce .pa-cta{white-space:nowrap}}
-.price-callout{padding:26px 0;background:var(--white)}
-.pc-box{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;background:var(--ice);border:2px solid var(--navy);border-left:10px solid var(--gold);border-radius:var(--r);padding:20px 24px}
-.pc-copy{flex:1 1 420px;min-width:0}
-.pc-kicker{display:inline-block;font-weight:800;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);background:var(--gold);border-radius:99px;padding:3px 12px;margin-bottom:8px}
-.pc-copy h2{margin:0 0 .35em;font-size:clamp(1.35rem,2.4vw,1.8rem)}
-.pc-copy p{margin:0;color:var(--navy)}
-.pc-btn{background:var(--navy);color:var(--white);border-color:var(--navy);flex:0 1 auto}
-.pc-btn:hover{background:var(--navy2)}
-.pc-prodwrap{padding-bottom:4px}
-.pc-inline{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:16px 0 0}
-.pc-inline-note{font-weight:700;color:var(--navy)}
-@media(max-width:759px){.price-callout{padding:18px 0}.pc-box{padding:16px}.pc-btn{width:100%}.pc-inline .pc-btn{width:100%}}
 
